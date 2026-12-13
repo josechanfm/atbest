@@ -62,4 +62,4 @@ Route::group([
 });
 
 Route::get('/card/{uuid}', [MemberBusinessCardController::class, 'show'])->name('member.businessCard.show');
-Route::get('/namecard/{key}', [MemberNamecardController::class, 'show'])->name('member.namecard');
+

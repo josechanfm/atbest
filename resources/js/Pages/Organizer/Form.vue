@@ -70,7 +70,7 @@
 
           <!-- 發佈設定 -->
           <a-form-item :label="$t('published')" name="published">
-            <a-switch v-model:checked="form.published" :disabled="form.entries_count > 0" />
+            <a-switch v-model:checked="form.published"/>
             <span class="pl-3">{{ $t("published_note") }}</span><br />
             <span v-if="form.entries_count > 0" class="text-yellow-600">
               {{ $t('form_has_responses_backup_warning') }}

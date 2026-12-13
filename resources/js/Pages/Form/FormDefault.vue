@@ -384,22 +384,17 @@ export default {
       return value ? dayjs(value).format("YYYY/DD/MM HH:mm") : "";
     },
     copyLink() {
-      if (this.$refs.formUrl) {
-        navigator.clipboard.writeText(this.$refs.formUrl.href);
+       const url = this.$refs.formUrl ? this.$refs.formUrl.href : this.formUrl;
+        navigator.clipboard.writeText(url);
         message.success(this.$t('copied_to_clipboard'));
-      }
     },
     shareLink() {
       const url = this.$refs.formUrl ? this.$refs.formUrl.href : this.formUrl;
       const title = this.form.title || '';
       const lines = [this.form.organization_name, title, url].filter(Boolean);
       const text = lines.join('\n');
-      if (navigator.share) {
-        navigator.share({ title, text, url }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(text);
-          message.success(this.$t('copied_to_clipboard'));
-      }
+      navigator.share({ text }).catch(() => {});
+        
     },
     setCroppedImageData(data) {
       this.avatarPreview = data.imageUrl;
