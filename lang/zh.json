@@ -230,6 +230,8 @@
             "incident": "事故",
             "qrcode_scanner": "QR 圖碼掃描儀",
             "qrcode_show": "二維碼",
+            "copy_qrcode": "複製二維碼",
+            "copy_url": "複製網址",
             "service": "服務",
             "manage_account": "帳號管理",
             "api_tokens": "API令牌",

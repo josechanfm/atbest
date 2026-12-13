@@ -232,6 +232,8 @@
             "incident": "Incidents",
             "qrcode_scanner": "QR Code Scanner",
             "qrcode_show": "Show QR Code",
+            "copy_qrcode": "Copy QR code",
+            "copy_url": "Copy Url",
             "service": "Service",
             "photo": "Photo",
             "manage_account": "Manage account",

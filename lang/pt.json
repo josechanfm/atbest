@@ -230,6 +230,8 @@
             "incident": "Incidentes",
             "qrcode_scanner": "Leitor de código QR",
             "qrcode_show": "Mostrar código QR",
+            "copy_qrcode": "Copiar código QR",
+            "copy_url": "Copiar URL",
             "service": "Serviço",
             "photo": "Fotografia",
             "manage_account": "Gerir conta",
