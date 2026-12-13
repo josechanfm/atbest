@@ -87,11 +87,35 @@ class Form extends Model implements HasMedia
         return $this->hasMany(Entry::class)->with('records');
     }
 
+    // Public list: one row per submission, value is the form's first field.
     public function entryList()
     {
+        $this->loadMissing('fields');
+        $firstFieldId = $this->fields->first()?->id;
+
         return $this->hasMany(Entry::class)
-            ->has('records')
-            ->with('records');
+            ->orderByDesc('created_at')
+            ->with(['records' => function ($query) use ($firstFieldId) {
+                $query->when($firstFieldId, function ($query) use ($firstFieldId) {
+                    $query->where('form_field_id', $firstFieldId);
+                })->orderBy('id');
+            }])
+            ->get()
+            ->map(function ($entry) {
+                $entry->setRelation('form', $this);
+                $firstRecord = $entry->records->first();
+                if (! $firstRecord) {
+                    return null;
+                }
+
+                return [
+                    'uid' => $entry->uid,
+                    'value' => $firstRecord->field_value,
+                    'date' => $firstRecord->created_at,
+                ];
+            })
+            ->filter()
+            ->values();
     }
 
     // 名額檢查：quota 為 null 或負數時視為不限名額，否則提交數達名額即為滿

@@ -17,8 +17,9 @@ class Entry extends Model
     }
 
     public function getUidAttribute(){
-        $form=Form::find($this->form_id);
-        return substr('00'.strtoupper(dechex($form->organization_id)),-2).'-'.substr('0000'.strtoupper(dechex($this->id)),-5);
+        $form = $this->relationLoaded('form') ? $this->getRelation('form') : Form::find($this->form_id);
+        $organizationId = $form->organization_id ?? 0;
+        return substr('00'.strtoupper(dechex($organizationId)),-2).'-'.substr('0000'.strtoupper(dechex($this->id)),-5);
     }
     public function records(){
         return $this->hasMany(EntryRecord::class);

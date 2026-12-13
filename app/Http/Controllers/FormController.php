@@ -229,23 +229,12 @@ class FormController extends Controller
     private function renderForm($form)
     {
         $form->load('fields');
-        $records = $form->entryList
-            ->map(function ($entry) {
-                $firstRecord = $entry->records->first();
-
-                if (! $firstRecord) {
-                    return null;
-                }
-                
-                return [
-                    'uid' => $entry->uid,
-                    'value' => $firstRecord->field_value,
-                    'date'=>$firstRecord->created_at,
-                ];
-            })
-            ->filter()
-            ->values();
         $form->organization_name = $form->organization->name_zh ?? '';
+        $form->unsetRelation('organization');
+        $form->entries_count = $form->entries()->count();
+
+        $records = $form->show_entries ? $form->entryList() : collect();
+
         return Inertia::render('Form/FormDefault', [
             'form' => $form,
             'records' => $records,

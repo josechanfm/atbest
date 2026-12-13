@@ -242,7 +242,7 @@
           <div>
             <a-tooltip :title="$t('quota_limit') + ': ' + quotaText">
               <a-tag :color="isFormFull ? 'red' : 'blue'">
-                {{ records.length }}
+                {{ entryCount }}
                 <span v-if="form.quota !== null && form.quota !== undefined && form.quota >= 0">
                   /
                   {{ quotaText }}
@@ -271,7 +271,7 @@ import DefaultLayout from "@/Layouts/DefaultLayout.vue";
 import CropperModal from "@/Components/Member/CropperModal.vue";
 import dayjs from "dayjs";
 import { Modal, message } from "ant-design-vue";
-import { formatStrategyValues } from "ant-design-vue/es/vc-tree-select/utils/strategyUtil";
+// import { formatStrategyValues } from "ant-design-vue/es/vc-tree-select/utils/strategyUtil";
 // import { quillEditor } from "vue3-quill";
 
 export default {
@@ -286,13 +286,19 @@ export default {
     formUrl() {
       return this.form.uuid ? route('form.item', { t: this.form.uuid }) : window.location.href;
     },
+    entryCount() {
+      if (this.form.entries_count !== null && this.form.entries_count !== undefined) {
+        return this.form.entries_count;
+      }
+      return (this.records || []).length;
+    },
     // 名額為 null 或負數時視為不限名額；否則提交數達名額即為滿
     isFormFull() {
       const quota = this.form.quota;
       if (quota === null || quota === undefined || quota < 0) {
         return false;
       }
-      return (this.records || []).length >= quota;
+      return this.entryCount >= quota;
     },
     // 名額顯示：null 或負數為「不限」，否則顯示數字
     quotaText() {
@@ -381,7 +387,7 @@ export default {
   },
   methods: {
     formatDate(value) {
-      return value ? dayjs(value).format("YYYY/DD/MM HH:mm") : "";
+      return value ? dayjs(value).format("YYYY/MM/DD HH:mm") : "";
     },
     copyLink() {
        const url = this.$refs.formUrl ? this.$refs.formUrl.href : this.formUrl;
