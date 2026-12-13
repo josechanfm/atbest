@@ -76,6 +76,10 @@
               {{ $t('form_has_responses_backup_warning') }}
             </span>
           </a-form-item>
+          <a-form-item :label="$t('show_entries')" name="with_attendance">
+              <a-switch v-model:checked="form.show_entries" :disabled="!form.published"/>
+              <span class="pl-3">{{ $t("with_show_entries_note") }}</span>
+          </a-form-item>
           
           <a-form-item :label="$t('with_attendance')" name="with_attendance">
               <a-switch v-model:checked="form.with_attendance" :disabled="!form.published"/>
